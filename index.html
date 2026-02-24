@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abhishek Panda | Landing Page</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Manrope:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500&display=swap");
+
+    :root {
+      --bg-1: #dddddf;
+      --bg-2: #cfcfd2;
+      --ink: #111315;
+      --line: #1a1d20;
+      --accent: #98b884;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: "Manrope", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 12%, rgba(255, 255, 255, 0.2), transparent 26%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+    }
+
+    .page {
+      min-height: 100vh;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 30px 32px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .badge {
+      width: 70px;
+      height: 70px;
+      background: var(--accent);
+      border: 1px solid rgba(12, 15, 16, 0.1);
+      overflow: hidden;
+      box-shadow: none;
+    }
+
+    .badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .title {
+      margin: 0;
+      font-size: clamp(2.35rem, 4.8vw, 3.9rem);
+      letter-spacing: -0.035em;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .rule {
+      margin-top: 14px;
+      height: 2px;
+      background: var(--line);
+      position: relative;
+      width: min(100%, 1120px);
+    }
+
+    .rule::before,
+    .rule::after {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border: 3px solid var(--line);
+      background: #d9d9dc;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .rule::before {
+      left: -2px;
+    }
+
+    .rule::after {
+      right: -2px;
+    }
+
+    .content {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: minmax(360px, 430px) 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .left {
+      padding-left: 20px;
+    }
+
+    .portrait {
+      width: 250px;
+      height: auto;
+      display: block;
+      border: 1px solid rgba(22, 26, 30, 0.14);
+      box-shadow: none;
+      margin-bottom: 42px;
+    }
+
+    .intro {
+      margin: 2px 0 10px;
+      font-size: clamp(2.1rem, 3.3vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+
+    .quote {
+      margin: 0 0 24px;
+      font-style: normal;
+      max-width: 430px;
+      text-align: center;
+      color: #101418;
+    }
+
+    .quote-line {
+      display: block;
+      font-style: italic;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .quote-line.line-1 {
+      font-size: clamp(1.28rem, 2.45vw, 2.02rem);
+      font-weight: 500;
+    }
+
+    .quote-line.line-2 {
+      font-size: clamp(1.2rem, 2.32vw, 1.9rem);
+      font-weight: 500;
+    }
+
+    .quote-line.line-3 {
+      font-size: clamp(1.38rem, 2.62vw, 2.15rem);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .goal {
+      margin: 2px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 12px;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .goal-tag {
+      display: inline-block;
+      font-size: clamp(1.02rem, 1.8vw, 1.25rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 10px 5px;
+      color: #ffffff;
+      background: #0f1419;
+    }
+
+    .goal-main {
+      font-size: clamp(2rem, 3.55vw, 2.95rem);
+      font-weight: 700;
+    }
+
+    .goal-time {
+      font-size: clamp(1.12rem, 2vw, 1.4rem);
+      font-weight: 500;
+      color: #1f2933;
+      letter-spacing: 0;
+      margin-left: 4px;
+    }
+
+    .goal-main .money {
+      color: #0c3f5f;
+      line-height: 1.1;
+    }
+
+    .social-links {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+    }
+
+    .social-link {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(26, 29, 32, 0.2);
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(247, 251, 255, 0.9), rgba(226, 235, 242, 0.92));
+      color: #111315;
+      transition: transform 170ms ease, box-shadow 170ms ease, border-color 170ms ease;
+      text-decoration: none;
+    }
+
+    .social-link svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .social-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px rgba(15, 20, 25, 0.18);
+      border-color: rgba(18, 27, 35, 0.4);
+    }
+
+    .social-link.x:hover {
+      color: #000000;
+    }
+
+    .social-link.linkedin:hover {
+      color: #0a66c2;
+    }
+
+    .social-link.reddit:hover {
+      color: #ff4500;
+    }
+
+    .social-link.gmail:hover {
+      color: #d93025;
+    }
+
+    .social-link.instagram:hover {
+      color: #e1306c;
+    }
+
+    .right {
+      min-height: 560px;
+      border: 0;
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 56px;
+      padding-right: 10px;
+    }
+
+    .project-stack {
+      width: min(92%, 420px);
+      display: grid;
+      gap: 14px;
+    }
+
+    .detector-card {
+      width: 100%;
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: linear-gradient(145deg, rgba(251, 254, 255, 0.96), rgba(229, 236, 242, 0.9));
+      border: 1px solid rgba(26, 29, 32, 0.18);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 14px 34px rgba(22, 28, 34, 0.16);
+      backdrop-filter: blur(2px);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .detector-card::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      right: -70px;
+      top: -70px;
+      background: radial-gradient(circle, rgba(13, 58, 87, 0.18) 0%, rgba(13, 58, 87, 0) 72%);
+      pointer-events: none;
+    }
+
+    .detector-card::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, #0d3a57, #4f7a96 45%, #8bb0c7);
+      opacity: 0.9;
+    }
+
+    .detector-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 38px rgba(18, 24, 29, 0.22);
+      border-color: rgba(12, 63, 95, 0.34);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(234, 241, 248, 0.92));
+    }
+
+    .detector-chip {
+      display: inline-block;
+      font-size: 0.64rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 5px 7px;
+      border-radius: 999px;
+      color: #fff;
+      background: #a40f2d;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .detector-chip.finished {
+      background: #0f6b3f;
+    }
+
+    .detector-card h3 {
+      margin: 0 0 10px;
+      font-size: clamp(1.16rem, 1.85vw, 1.45rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .detector-card p {
+      margin: 0;
+      font-size: clamp(0.86rem, 1.15vw, 0.96rem);
+      line-height: 1.5;
+      color: #1f2730;
+      position: relative;
+      z-index: 1;
+    }
+
+    .detector-arrow {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #0d3a57;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        padding: 14px 14px 22px;
+      }
+
+      .title-row {
+        gap: 12px;
+      }
+
+      .badge {
+        width: 56px;
+        height: 56px;
+      }
+
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .left {
+        padding-left: 4px;
+      }
+
+      .portrait {
+        width: 210px;
+        margin-bottom: 30px;
+      }
+
+      .quote {
+        text-align: left;
+      }
+
+      .goal {
+        gap: 8px;
+      }
+
+      .goal-time {
+        margin-left: 0;
+      }
+
+      .social-links {
+        margin-top: 18px;
+      }
+
+      .right {
+        min-height: 220px;
+        padding-top: 8px;
+        padding-right: 0;
+      }
+
+      .project-stack {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="title-row">
+        <div class="badge">
+          <img src="img 2.webp" alt="Panda icon">
+        </div>
+        <h1 class="title">Abhishek Panda</h1>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+    </header>
+
+    <section class="content">
+      <div class="left">
+        <img class="portrait" src="img 1.jpeg" alt="Portrait of Abhishek Panda">
+        <h2 class="intro">Hi, I am @devpandex</h2>
+        <p class="quote">
+          <span class="quote-line line-1">Just figuring out my life and</span>
+          <span class="quote-line line-2">trying to fail more efficiently</span>
+          <span class="quote-line line-3">and effectively.</span>
+        </p>
+        <p class="goal">
+          <span class="goal-tag">Goal</span>
+          <span class="goal-main"><span class="money">$10k</span> in my bank</span>
+          <span class="goal-time">within 2026</span>
+        </p>
+        <div class="social-links" aria-label="Social links">
+          <a class="social-link x" href="https://x.com/DevPandex" target="_blank" rel="noopener noreferrer" aria-label="X profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.244 2H21.5l-7.113 8.132L22.75 22h-6.547l-5.126-6.703L5.21 22H1.95l7.61-8.694L1.55 2h6.713l4.633 6.119L18.244 2Zm-1.143 18h1.803L7.282 3.895H5.348L17.101 20Z"/>
+            </svg>
+          </a>
+          <a class="social-link linkedin" href="https://www.linkedin.com/in/abhishek-panda-bba98a324/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4.983 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM2.75 9.75h4.466V21H2.75V9.75Zm7.2 0h4.28v1.536h.06c.596-1.032 2.054-2.12 4.226-2.12 4.52 0 5.354 2.973 5.354 6.84V21h-4.466v-4.98c0-1.188-.022-2.715-1.654-2.715-1.656 0-1.91 1.292-1.91 2.628V21H9.95V9.75Z"/>
+            </svg>
+          </a>
+          <a class="social-link reddit" href="https://www.reddit.com/user/AmazingBuy4214/" target="_blank" rel="noopener noreferrer" aria-label="Reddit profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14.6 20.1c4.6 0 7.4-2.3 7.4-5.1 0-1.3-.7-2.4-1.9-3.3.2-.3.3-.7.3-1.1a2.1 2.1 0 1 0-4.1-.6c-1.2-.5-2.6-.8-4.2-.8-1.5 0-2.9.3-4.1.8a2.1 2.1 0 1 0-3.8 1.6c-1.2.9-1.9 2-1.9 3.3 0 2.8 2.8 5.1 7.4 5.1h4.9Zm-8.3-7a1.2 1.2 0 1 1 0 2.3 1.2 1.2 0 0 1 0-2.3Zm11.4 0a1.2 1.2 0 1 1 0 2.3 1.2 1.2 0 0 1 0-2.3Zm-8.2 3.4c.7.6 1.8 1 3 1 1.2 0 2.3-.4 3-1 .2-.2.6-.2.8 0 .2.2.2.6 0 .8-.9.8-2.3 1.3-3.8 1.3s-2.9-.5-3.8-1.3a.57.57 0 0 1 .8-.8Zm3-8.4c1.2 0 2.4.2 3.4.6.3-.4.7-.7 1.2-.9l.8-3.7 2.6.6a.58.58 0 1 1-.2 1.1l-1.5-.3-.7 3.2c.4.4.6.9.6 1.5v.1c-1.8-1-3.9-1.5-6.2-1.5-2.3 0-4.4.6-6.2 1.5v-.1c0-1.2 1-2.2 2.2-2.2.5 0 1 .2 1.4.5 1-.4 2.2-.6 3.4-.6Z"/>
+            </svg>
+          </a>
+          <a class="social-link gmail" href="mailto:abhishekpanda.main@gmail.com" aria-label="Send email">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Zm2 1.1v9.9a.5.5 0 0 0 .5.5H7V10l5 3.6L17 10v8h1.5a.5.5 0 0 0 .5-.5V7.6l-7 4.9-7-4.9Z"/>
+            </svg>
+          </a>
+          <a class="social-link instagram" href="https://www.instagram.com/_abhishek_panda/" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9Zm10.1 1.6a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <aside class="right" aria-label="Project link">
+        <div class="project-stack">
+          <a class="detector-card" href="https://human-filter-landing.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <span class="detector-chip">Live Project</span>
+            <h3>AI Reply Detector</h3>
+            <p>Detects whether a message looks human or AI-generated by analyzing writing signals and returning a quick confidence-style result.</p>
+            <span class="detector-arrow">Open Project</span>
+          </a>
+
+          <a class="detector-card" href="https://github.com/abhishekpanda-dev/resume-matcher" target="_blank" rel="noopener noreferrer">
+            <span class="detector-chip finished">Finished</span>
+            <h3>Resume Matcher</h3>
+            <p>Compares resumes against job descriptions, highlights match strength, and helps identify key gaps to improve ATS relevance.</p>
+            <span class="detector-arrow">View on GitHub</span>
+          </a>
+        </div>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>
